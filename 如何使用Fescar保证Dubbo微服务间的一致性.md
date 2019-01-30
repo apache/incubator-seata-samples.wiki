@@ -110,7 +110,7 @@ public class OrderServiceImpl implements OrderService {
 
 ## Fescar 分布式事务解决方案
 
-![undefined](../../img/blog/fescar/fescar-2.png) 
+![undefined](https://github.com/fescar-group/fescar-samples/blob/master/doc/img/fescar-1.png) 
 
 此处仅仅需要一行注解 `@GlobalTransactional` 写在业务发起方的方法上: 
 
