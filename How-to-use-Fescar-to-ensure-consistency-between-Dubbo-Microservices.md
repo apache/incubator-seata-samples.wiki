@@ -110,7 +110,7 @@ public class OrderServiceImpl implements OrderService {
 
 ## Distributed Transaction Solution with Fescar
 
-![undefined](../../img/blog/fescar/fescar-2.png) 
+![undefined](https://github.com/fescar-group/fescar-samples/blob/master/doc/img/fescar-1.png) 
 
 We just need an annotation `@GlobalTransactional` on business method: 
 
