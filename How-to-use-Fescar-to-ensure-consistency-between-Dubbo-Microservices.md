@@ -9,7 +9,7 @@ A business logic for user purchasing commodities. The whole business logic is po
 
 ### Architecture
 
-![Architecture](../../img/blog/fescar/fescar-1.png) 
+![Architecture](https://github.com/fescar-group/fescar-samples/blob/master/doc/img/fescar-1.png) 
 
 
 ### StorageService
