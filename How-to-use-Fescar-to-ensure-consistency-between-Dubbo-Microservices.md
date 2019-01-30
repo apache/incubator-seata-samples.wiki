@@ -1,6 +1,3 @@
-# How to use Fescar to ensure consistency between Dubbo Microservices
-
-
 
 ## Use case
 
