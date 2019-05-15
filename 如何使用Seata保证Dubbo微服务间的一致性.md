@@ -108,7 +108,7 @@ public class OrderServiceImpl implements OrderService {
 }
 ```
 
-## Fescar 分布式事务解决方案
+## Seata 分布式事务解决方案
 
 ![undefined](https://github.com/fescar-group/fescar-samples/blob/master/doc/img/fescar-2.png) 
 
@@ -122,7 +122,7 @@ public class OrderServiceImpl implements OrderService {
     }
 ```
 
-##  Dubbo 与 Fescar 结合的例子
+##  Dubbo 与 Seata 结合的例子
 
 ### Step 1: 安装数据库
 
@@ -141,9 +141,9 @@ dubbo-storage-service.xml
     <property name="username" value="xxx" />
     <property name="password" value="xxx" />
 ```
-### Step 2: 为 Fescar 创建 UNDO_LOG 表
+### Step 2: 为 Seata 创建 UNDO_LOG 表
 
-`UNDO_LOG` 此表用于 Fescar 的AT模式。
+`UNDO_LOG` 此表用于 Seata 的AT模式。
 
 ```sql
 CREATE TABLE `undo_log` (
@@ -193,26 +193,26 @@ CREATE TABLE `account_tbl` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
-### Step 4: 启动 Fescar-Server 服务
+### Step 4: 启动 Seata-Server 服务
 
-- 下载Server [package](https://github.com/alibaba/fescar/releases), 并解压。
+- 下载Server [package](https://github.com/seata/seata/releases), 并解压。
 - 运行bin目录下的启动脚本。
 
 ```shell
-sh fescar-server.sh $LISTEN_PORT $PATH_FOR_PERSISTENT_DATA
+sh seata-server.sh $LISTEN_PORT $PATH_FOR_PERSISTENT_DATA
 
 e.g.
 
-sh fescar-server.sh 8091 /home/admin/fescar/data/
+sh seata-server.sh 8091 /home/admin/seata/data/
 ```
 
 ### Step 5: 运行例子
 
-- 启动账户服务 ([DubboAccountServiceStarter](https://github.com/fescar-group/fescar-samples/blob/master/dubbo/src/main/java/com/alibaba/fescar/samples/dubbo/starter/DubboAccountServiceStarter.java))。
-- 启动库存服务 ([DubboStorageServiceStarter](https://github.com/fescar-group/fescar-samples/blob/master/dubbo/src/main/java/com/alibaba/fescar/samples/dubbo/starter/DubboStorageServiceStarter.java))。
-- 启动订单服务 ([DubboOrderServiceStarter](https://github.com/fescar-group/fescar-samples/blob/master/dubbo/src/main/java/com/alibaba/fescar/samples/dubbo/starter/DubboOrderServiceStarter.java))。
-- 运行BusinessService入口 ([DubboBusinessTester](https://github.com/fescar-group/fescar-samples/blob/master/dubbo/src/main/java/com/alibaba/fescar/samples/dubbo/starter/DubboBusinessTester.java))。
+- 启动账户服务 ([DubboAccountServiceStarter](https://github.com/seata/seata-samples/blob/master/dubbo/src/main/java/io/seata/samples/dubbo/starter/DubboAccountServiceStarter.java))。
+- 启动库存服务 ([DubboStorageServiceStarter](https://github.com/seata/seata-samples/blob/master/dubbo/src/main/java/io/seata/samples/dubbo/starter/DubboStorageServiceStarter.java))。
+- 启动订单服务 ([DubboOrderServiceStarter](https://github.com/seata/seata-samples/blob/master/dubbo/src/main/java/io/seata/samples/dubbo/starter/DubboOrderServiceStarter.java))。
+- 运行BusinessService入口 ([DubboBusinessTester](https://github.com/seata/seata-samples/blob/master/dubbo/src/main/java/io/seata/samples/dubbo/starter/DubboBusinessTester.java))。
 
 ### 相关项目
-* fescar:          https://github.com/alibaba/fescar/
-* fescar-samples : https://github.com/fescar-group/fescar-samples  
+* Seata:          https://github.com/seata/seata/
+* seata-samples : https://github.com/seata/seata-samples  
